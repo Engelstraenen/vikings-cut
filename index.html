@@ -15,11 +15,11 @@
 <body>
 <header class="nav">
   <a class="brand" href="#top" aria-label="Vikings Cut – nach oben"><span>VIKINGS</span><b>CUT</b></a>
-  <nav class="links"><a href="#wand">Der Laden</a><a href="#schnitt">Der Schnitt</a><a href="#looks">Looks</a><a href="#leistungen">Leistungen</a><a href="#platz">Jobs</a><a href="#bewertungen">Bewertungen</a><a href="#kontakt">Kontakt</a></nav>
+  <nav class="links"><a href="#wand">Der Laden</a><a href="#schnitt">Der Schnitt</a><a href="#finder">Looks</a><a href="#team">Crew</a><a href="#leistungen">Leistungen</a><a href="#platz">Jobs</a><a href="#bewertungen">Bewertungen</a><a href="#kontakt">Kontakt</a></nav>
   <a class="nav-cta" href="#kontakt"><i class="dot"></i><span class="open-short">Öffnungszeiten</span></a>
   <button class="burger" aria-label="Menü öffnen" aria-expanded="false"><i></i><i></i></button>
 </header>
-<div class="menu" hidden><a href="#wand">Der Laden</a><a href="#schnitt">Der Schnitt</a><a href="#looks">Looks</a><a href="#leistungen">Leistungen</a><a href="#platz">Jobs</a><a href="#bewertungen">Bewertungen</a><a href="#kontakt">Kontakt</a><p><a href="tel:+491772959995">0177 2959995</a></p></div>
+<div class="menu" hidden><a href="#wand">Der Laden</a><a href="#schnitt">Der Schnitt</a><a href="#finder">Looks</a><a href="#team">Crew</a><a href="#leistungen">Leistungen</a><a href="#platz">Jobs</a><a href="#bewertungen">Bewertungen</a><a href="#kontakt">Kontakt</a><p><a href="tel:+491772959995">0177 2959995</a></p></div>
 
 <main id="top">
 <!-- 1 DIE WAND: Kamerafahrt an der echten Ladenwand (Film W) -->
@@ -64,18 +64,41 @@
   </div>
 </section>
 
-<!-- 3 LOOKS: echte Schnitte aus dem Laden -->
-<section class="looks" id="looks">
-  <div class="wrap head"><p class="kicker">Was hier aus dem Stuhl steigt</p><h2 class="big">Looks von der<br><em>Düsseldorfer Straße.</em></h2></div>
-  <div class="rail" tabindex="0" aria-label="Looks, seitlich wischen">
-    <figure data-look="G1"><img data-src="assets/img/g1.jpg" alt="Moderner Mullet mit lockigem Deckhaar"><figcaption><b>Mullet</b>Locken oben, Seiten auf null.</figcaption></figure>
-    <figure data-look="G3"><img data-src="assets/img/g3.jpg" alt="Low Skin Fade von hinten"><figcaption><b>Skin Fade</b>Sauber ausgeblendet bis zur Haut.</figcaption></figure>
-    <figure data-look="G2"><img data-src="assets/img/g2.jpg" alt="Grauer Irokese mit langem Vollbart"><figcaption><b>Irokese</b>Für alle, die auffallen wollen.</figcaption></figure>
-    <figure data-look="G5"><img data-src="assets/img/g5.jpg" alt="Skin Fade mit rasiertem Muster im Nacken"><figcaption><b>Design</b>Linien und Muster, freihand rasiert.</figcaption></figure>
-    <figure data-look="G6"><img data-src="assets/img/g6.jpg" alt="Seitenscheitel mit Fade und dunklem Vollbart"><figcaption><b>Klassik + Bart</b>Scheitel, Fade, Bart in Form.</figcaption></figure>
-    <figure data-look="G4"><img data-src="assets/img/g4.jpg" alt="Langer gepflegter grauer Vollbart"><figcaption><b>Der lange Bart</b>Pflegen statt abschneiden.</figcaption></figure>
+<!-- 2b EINMAL RUM: 360°-Film -->
+<section class="film spin" id="rum" data-film="rum">
+  <div class="stage">
+    <picture class="poster"><source media="(max-width:699px)" srcset="assets/img/rum-m.jpg"><img data-src="assets/img/rum.jpg" alt="Kunde dreht sich im Barberstuhl einmal um 360 Grad: Fade und Bart von allen Seiten" loading="lazy"></picture>
+    <video class="vid" muted playsinline preload="metadata"></video>
+    <div class="shade low"></div>
+    <div class="rum-copy">
+      <p class="kicker">Einmal rum</p>
+      <h2 class="big">Vorne, Seite, Nacken.<br><em>Sitzt überall.</em></h2>
+    </div>
+    <div class="deg"><b class="degn">0</b>°</div>
   </div>
 </section>
+<!-- 3 LOOK-FINDER: Barber schneidet den Look rein -->
+<section class="finder" id="finder">
+  <div class="wrap">
+    <p class="kicker">Look-Finder</p>
+    <h2 class="big">Welcher Schnitt<br><em>bist du?</em></h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-look="mullet">Mullet</button>
+      <button role="tab" aria-selected="false" data-look="bart">Bart &amp; Rasur</button>
+      <button role="tab" aria-selected="false" data-look="design">Design</button>
+    </div>
+    <div class="player">
+      <div class="screen"><img class="pstill" alt=""><video class="pvid" muted playsinline loop preload="none"></video><span class="tag">Wird gerade geschnitten</span></div>
+      <div class="pinfo">
+        <h3 class="ptitle">Mullet</h3>
+        <p class="ptext"></p>
+        <ul class="pfacts"></ul>
+        <a class="btn or plink" href="mullet.html">Alles zum Mullet</a> <a class="btn line" href="fade.html">Skin Fade</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <!-- 4 LEISTUNGEN -->
 <section class="services" id="leistungen">
@@ -90,7 +113,27 @@
       <li><b>Haare + Bart</b><span>Das ganze Paket in einem Termin.</span></li>
       <li><b>Designs</b><span>Linien und Muster, freihand.</span></li>
     </ul>
+    <div class="rhythm">
+      <h3>Wann musst du wieder kommen?</h3>
+      <p class="fine">Faustregeln aus dem Barber-Handwerk, je nach Haarwachstum (ca. 1–1,5 cm im Monat).</p>
+      <ul class="bars">
+        <li style="--w:.28"><span>Skin Fade</span><i></i><b>alle 2–3 Wochen</b></li>
+        <li style="--w:.2"><span>Bart-Kontur</span><i></i><b>alle 1–2 Wochen</b></li>
+        <li style="--w:.5"><span>Klassischer Schnitt</span><i></i><b>alle 4–5 Wochen</b></li>
+        <li style="--w:.62"><span>Mullet / längeres Haar</span><i></i><b>alle 5–6 Wochen</b></li>
+      </ul>
+    </div>
     <p class="fine">Preise erfährst du im Laden oder am Telefon: <a href="tel:+491772959995">0177 2959995</a>.</p>
+  </div>
+</section>
+
+<!-- 4b TEAM -->
+<section class="team" id="team">
+  <div class="team-img"><img data-src="assets/img/team.jpg" alt="Die Barber von Vikings Cut vor dem Wikinger-Wandteppich"></div>
+  <div class="wrap team-copy">
+    <p class="kicker">Die Crew</p>
+    <h2 class="big">Keine Fließband-Friseure.<br><em>Barber.</em></h2>
+    <p>Hier schneiden Leute, die den Schnitt selbst tragen. Mit Clipper, Schere und Klinge, ohne Termin-Stress und ohne Chichi. Du sagst, was du willst, wir sagen ehrlich, was passt.</p>
   </div>
 </section>
 

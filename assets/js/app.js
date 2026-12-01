@@ -7,13 +7,46 @@
   // Bilder nur einsetzen, wenn vorhanden – sonst Element ausblenden (keine Platzhalter)
   $$('img[data-src]').forEach(function (im) {
     var k = im.getAttribute('data-src').replace(/^.*\/|\.jpg$/g, '');
-    var fig = im.closest('figure') || im.closest('.seat-img');
-    if (!M.img[k]) { if (fig) fig.classList.add('missing'); if (fig && fig.classList.contains('seat-img')) fig.style.background = '#2a2522'; return; }
+    var fig = im.closest('figure') || im.closest('.seat-img') || im.closest('.team-img');
+    if (!M.img[k]) { im.style.display = 'none'; if (fig) fig.classList.add('missing'); if (fig && fig.classList.contains('seat-img')) fig.style.background = '#2a2522'; return; }
     im.loading = 'lazy';
     im.src = 'assets/img/' + k + (mobile && M.img[k] > 1 ? '-m' : '') + '.jpg?v=' + M.v;
   });
 
-  var lk=$('#looks'); if(lk && !$$('figure:not(.missing)',lk).length) lk.classList.add('empty');
+  // Film-Kapitel ohne Bild und ohne Film ausblenden (keine leeren Bühnen)
+  $$('.film').forEach(function (sec) { var k = sec.getAttribute('data-film'), pi = $('.poster img', sec); var hasImg = pi && (!pi.getAttribute('data-src') || M.img[k]); if (!hasImg && !M.vid[k]) sec.style.display = 'none'; });
+
+  // Look-Finder: Barber schneidet den Look (Film läuft im Player)
+  var LOOKS = {
+    mullet: { t: 'Mullet', still: 'mullet', vid: 'mullet', link: 'mullet.html', l: 'Alles zum Mullet',
+      x: 'Oben und hinten Länge, an den Seiten kurz. Der Achtziger-Klassiker ist zurück, heute mit Fade an den Seiten und Textur oben.',
+      f: [['Dauer', 'ca. 40–50 Minuten'], ['Nachschneiden', 'alle 5–6 Wochen'], ['Styling', 'Salzspray oder matte Paste']] },
+    bart: { t: 'Bart & Rasur', still: 'bart', vid: 'bart', link: 'bart.html', l: 'Alles zu Bart & Rasur',
+      x: 'Länge mit Schere und Kamm, Kontur mit dem Trimmer, zum Schluss heißes Tuch und Klinge für die Linie an Wange und Hals.',
+      f: [['Dauer', 'ca. 30 Minuten'], ['Kontur nachziehen', 'alle 1–2 Wochen'], ['Pflege', 'Bartöl täglich, Balsam bei Länge']] },
+    design: { t: 'Design', still: 'design', vid: 'design', link: 'design.html', l: 'Alles zu Designs',
+      x: 'Linien, Muster, Initialen: freihand mit dem Detail-Trimmer in den frischen Fade rasiert. Je kürzer der Fade, desto schärfer das Design.',
+      f: [['Dauer', '+15–20 Minuten zum Schnitt'], ['Sichtbar', 'ca. 1–2 Wochen'], ['Voraussetzung', 'kurzer Fade an der Stelle']] }
+  };
+  var fd = $('#finder');
+  if (fd) {
+    var scr = $('.screen', fd), pv = $('.pvid', scr), ps = $('.pstill', scr);
+    var avail = Object.keys(LOOKS).filter(function (k) { return M.img[LOOKS[k].still] || (LOOKS[k].vid && M.vid[LOOKS[k].vid]); });
+    $$('.tabs button', fd).forEach(function (b) { if (avail.indexOf(b.getAttribute('data-look')) < 0) b.remove(); });
+    if (!avail.length) fd.style.display = 'none';
+    var show = function (k) {
+      var L = LOOKS[k];
+      $$('.tabs button', fd).forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-look') === k); });
+      $('.ptitle', fd).textContent = L.t; $('.ptext', fd).textContent = L.x;
+      $('.pfacts', fd).innerHTML = L.f.map(function (r) { return '<li><b>' + r[0] + ':</b>' + r[1] + '</li>'; }).join('');
+      var a = $('.plink', fd); a.href = L.link; a.textContent = L.l;
+      scr.classList.remove('playing'); pv.pause();
+      ps.src = M.img[L.still] ? 'assets/img/' + L.still + '.jpg?v=' + M.v : ''; ps.alt = L.t;
+      if (L.vid && M.vid[L.vid]) { pv.src = 'assets/vid/' + L.vid + (mobile ? '-m' : '') + '.mp4?v=' + M.v; pv.oncanplay = function () { scr.classList.add('playing'); pv.play().catch(function () {}); }; pv.load(); }
+    };
+    $$('.tabs button', fd).forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-look')); }); });
+    if (avail.length) show(avail[0]);
+  }
 
   // Filme: Scroll spult das Video (All-Intra), sonst Standbild mit Zoom
   var films = $$('.film').map(function (sec) {
@@ -33,6 +66,7 @@
       var r = f.sec.getBoundingClientRect(), span = f.sec.offsetHeight - vh;
       var p = Math.min(1, Math.max(0, -r.top / span));
       f.sec.style.setProperty('--p', p.toFixed(4));
+      var dg = $('.degn', f.sec); if (dg) dg.textContent = Math.round(p * 360);
       if (f.dur() && r.top < vh && r.bottom > 0) {
         var t = p * (f.dur() - 0.05);
         if (Math.abs(f.v.currentTime - t) > 0.03) f.v.currentTime = t;
@@ -81,12 +115,13 @@
       if (!e.isIntersecting) return;
       var el = e.target; io.unobserve(el);
       if (el.matches('.perks')) { el.classList.add('in'); return; }
+      if (el.matches('.bars')) { var b0 = performance.now(); (function gb(t) { var k = Math.min(1, (t - b0) / 1200); $$('i', el).forEach(function (i) { i.style.setProperty('--g', 1 - Math.pow(1 - k, 3)); }); if (k < 1) requestAnimationFrame(gb); })(b0); return; }
       if (el.matches('.stars')) { var t0 = performance.now(); (function st(t) { var k = Math.min(1, (t - t0) / 1600); el.querySelector('i').style.setProperty('--fill', k); if (k < 1) requestAnimationFrame(st); })(t0); return; }
       var to = parseFloat(el.getAttribute('data-count')), dec = +(el.getAttribute('data-dec') || 0), s0 = performance.now();
       (function step(t) { var k = Math.min(1, (t - s0) / 1400), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec).replace('.', ','); if (k < 1) requestAnimationFrame(step); })(s0);
     });
   }, { threshold: .4 });
-  $$('[data-count],.perks,.stars').forEach(function (e) { io.observe(e); });
+  $$('[data-count],.perks,.stars,.bars').forEach(function (e) { io.observe(e); });
 
   // Beispiel-Bewertungen nacheinander
   var qs = $$('.quotes blockquote'), qi = 0;
