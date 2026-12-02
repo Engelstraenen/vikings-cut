@@ -3,6 +3,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var M = window.VK || { img: {}, vid: {}, v: '1' };
   var mobile = matchMedia('(max-width:699px)').matches;
+  var vm = matchMedia('(max-width:767px) and (min-height:501px)').matches ? '-m' : '-d';
+  var srcs = function (k) { var b = 'assets/vid/' + k + vm, q = '.mp4?v=' + M.v; return M.vid[k] === 'loop' ? [[b + '.av1' + q, 'video/mp4; codecs=av01.0.08M.08'], [b + '.hevc' + q, 'video/mp4; codecs=hvc1'], [b + q, 'video/mp4']] : [[b + q, 'video/mp4']]; };
+  var setSrc = function (v, k) { v.innerHTML = ''; srcs(k).forEach(function (x) { var e = document.createElement('source'); e.src = x[0]; e.type = x[1]; v.appendChild(e); }); v.load(); };
 
   // Bilder nur einsetzen, wenn vorhanden – sonst Element ausblenden (keine Platzhalter)
   $$('img[data-src]').forEach(function (im) {
@@ -22,7 +25,7 @@
       x: 'Oben und hinten Länge, an den Seiten kurz. Der Achtziger-Klassiker ist zurück, heute mit Fade an den Seiten und Textur oben.',
       f: [['Dauer', 'ca. 40–50 Minuten'], ['Nachschneiden', 'alle 5–6 Wochen'], ['Styling', 'Salzspray oder matte Paste']] },
     bart: { t: 'Bart & Rasur', still: 'bart', vid: 'bart', link: 'bart.html', l: 'Alles zu Bart & Rasur',
-      x: 'Länge mit Schere und Kamm, Kontur mit dem Trimmer, zum Schluss heißes Tuch und Klinge für die Linie an Wange und Hals.',
+      x: 'Die Länge bleibt, die Form kommt: abstehende Spitzen nachschneiden, heißes Tuch, mit den Händen in Form bringen. Auf Wunsch Kontur mit Klinge an Wange und Hals.',
       f: [['Dauer', 'ca. 30 Minuten'], ['Kontur nachziehen', 'alle 1–2 Wochen'], ['Pflege', 'Bartöl täglich, Balsam bei Länge']] },
     design: { t: 'Design', still: 'design', vid: 'design', link: 'design.html', l: 'Alles zu Designs',
       x: 'Linien, Muster, Initialen: freihand mit dem Detail-Trimmer in den frischen Fade rasiert. Je kürzer der Fade, desto schärfer das Design.',
@@ -42,7 +45,7 @@
       var a = $('.plink', fd); a.href = L.link; a.textContent = L.l;
       scr.classList.remove('playing'); pv.pause();
       ps.src = M.img[L.still] ? 'assets/img/' + L.still + '.jpg?v=' + M.v : ''; ps.alt = L.t;
-      if (L.vid && M.vid[L.vid]) { pv.src = 'assets/vid/' + L.vid + (mobile ? '-m' : '') + '.mp4?v=' + M.v; pv.oncanplay = function () { scr.classList.add('playing'); pv.play().catch(function () {}); }; pv.load(); }
+      if (L.vid && M.vid[L.vid]) { pv.oncanplay = function () { scr.classList.add('playing'); pv.play().catch(function () {}); }; setSrc(pv, L.vid); }
     };
     $$('.tabs button', fd).forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-look')); }); });
     if (avail.length) show(avail[0]);
@@ -51,13 +54,16 @@
   // Filme: Scroll spult das Video (All-Intra), sonst Standbild mit Zoom
   var films = $$('.film').map(function (sec) {
     var key = sec.getAttribute('data-film'), v = $('.vid', sec), dur = 0;
-    if (M.vid[key]) {
-      v.src = 'assets/vid/' + key + (mobile ? '-m' : '') + '.mp4?v=' + M.v;
-      v.addEventListener('loadedmetadata', function () { dur = v.duration; sec.classList.add('has-vid'); });
-      v.load();
-    }
-    return { sec: sec, v: v, dur: function () { return dur; }, steps: $$('.spots li,.steps li', sec) };
+    var f = { sec: sec, v: v, key: key, loaded: false, dur: function () { return dur; }, steps: $$('.spots li,.steps li', sec) };
+    if (M.vid[key]) v.addEventListener('loadedmetadata', function () { dur = v.duration; sec.classList.add('has-vid'); requestAnimationFrame(frame); });
+    return f;
   });
+
+  // erster Film sofort, die anderen erst kurz vor Sichtbarkeit (nie alle gleichzeitig laden)
+  var loadFilm = function (f) { if (f.loaded || !M.vid[f.key]) return; f.loaded = true; setSrc(f.v, f.key); };
+  if (films[0]) loadFilm(films[0]);
+  var lio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; films.forEach(function (f) { if (f.sec === e.target) loadFilm(f); }); lio.unobserve(e.target); }); }, { rootMargin: '120% 0px' });
+  films.slice(1).forEach(function (f) { lio.observe(f.sec); });
 
   var nav = $('.nav');
   function frame() {

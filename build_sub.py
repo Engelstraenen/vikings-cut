@@ -36,7 +36,7 @@ HEAD = '''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name=
 <title>{t} · Vikings Cut Barbershop Ratingen</title><meta name="description" content="{t} bei Vikings Cut, Barbershop in Ratingen, Düsseldorfer Straße 102.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/sub.css"></head><body class="subpage">
+<link rel="stylesheet" href="assets/css/style.css?v=20261202d"><link rel="stylesheet" href="assets/css/sub.css?v=20261202d"></head><body class="subpage">
 <header class="nav solid"><a class="brand" href="index.html" aria-label="Vikings Cut – Startseite"><span>VIKINGS</span><b>CUT</b></a>
 <nav class="links"><a href="mullet.html">Mullet</a><a href="bart.html">Bart</a><a href="design.html">Design</a><a href="fade.html">Skin Fade</a><a href="index.html#bewertungen">Bewertungen</a><a href="index.html#kontakt">Kontakt</a></nav>
 <a class="nav-cta" href="index.html#finder">Zurück zum Look-Finder</a></header>
@@ -67,7 +67,7 @@ def page(key, d):
 <section class="sblk wrap scta"><h2 class="big">Ohne Umweg in den Stuhl.</h2><p>Mo–Sa 9–18 Uhr · Düsseldorfer Straße 102 · Ratingen</p><div class="btns"><a class="btn or" href="tel:+491772959995">0177 2959995</a><a class="btn line" href="index.html#finder">Andere Looks ansehen</a></div></section>
 </main>
 ''' + foot() + '''
-<script src="assets/js/media.js"></script>
+<script src="assets/js/media.js?v=20261202d"></script>
 <script>(function(){var M=window.VK||{img:{},v:1};document.querySelectorAll('img[data-src]').forEach(function(im){var k=im.getAttribute('data-src').replace(/^.*\\/|\\.jpg$/g,'');var f=im.closest('figure');if(!M.img[k]){if(f)f.style.display='none';var s=im.closest('.srel');if(s)s.style.display='none';return;}im.src='assets/img/'+k+'.jpg?v='+M.v;});
 var d=new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin',weekday:'short'}).slice(0,3);var n=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(d);document.querySelectorAll('.hours tr').forEach(function(tr){tr.classList.toggle('today',+tr.getAttribute('data-d')===n);});})();</script>
 </body></html>
